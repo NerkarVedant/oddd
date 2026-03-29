@@ -246,24 +246,7 @@ export default function SubmitExpensePage() {
               </FormControl>
 
               {/* Approval rule */}
-              <FormControl required fullWidth>
-                <InputLabel>Approval rule</InputLabel>
-                <Select
-                  label="Approval rule"
-                  value={ruleId}
-                  onChange={(e) => setRuleId(e.target.value)}
-                >
-                  {rules.map((r) => (
-                    <MenuItem key={r.id} value={r.id}>
-                      {r.name}
-                      <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
-                        ({r.conditionType.toLowerCase()})
-                      </Typography>
-                    </MenuItem>
-                  ))}
-                </Select>
-                <FormHelperText>Choose the approval workflow for this expense</FormHelperText>
-              </FormControl>
+              
 
               <Divider />
 
