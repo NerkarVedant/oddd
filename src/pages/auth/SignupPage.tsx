@@ -13,6 +13,7 @@ export default function SignupPage() {
   const { signup, loading, error } = useAuth()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [companyName, setCompanyName] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyOption | null>(null)
@@ -69,6 +70,7 @@ export default function SignupPage() {
       name,
       email,
       password,
+      companyName,
       country: selectedCurrency.countryName,
       currency: selectedCurrency.currencyCode,
     })
@@ -96,6 +98,21 @@ export default function SignupPage() {
               label="Full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              required
+              fullWidth
+              autoFocus
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <PersonOutlined sx={{ fontSize: 18, color: 'text.secondary' }} />
+                  </InputAdornment>
+                ),
+              }}
+            />
+            <TextField
+              label="Company name"
+              value={companyName}
+              onChange={(e) => setCompanyName(e.target.value)}
               required
               fullWidth
               autoFocus
